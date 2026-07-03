@@ -1,0 +1,1411 @@
+/* ======================================================
+   GLOBAL STYLES
+====================================================== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+
+  font-family:"Segoe UI",sans-serif;
+
+  color:white;
+
+  background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+
+  min-height:100vh;
+
+  overflow-x:hidden;
+}
+
+/* ======================================================
+ BACKGROUND GLOW
+====================================================== */
+
+body::before{
+
+  content:"";
+
+  position:fixed;
+
+  width:500px;
+
+  height:500px;
+
+  left:-180px;
+
+  top:-150px;
+
+  border-radius:50%;
+
+  background:#38bdf855;
+
+  filter:blur(140px);
+
+  z-index:-10;
+}
+
+body::after{
+
+  content:"";
+
+  position:fixed;
+
+  width:500px;
+
+  height:500px;
+
+  right:-180px;
+
+  bottom:-180px;
+
+  border-radius:50%;
+
+  background:#8b5cf655;
+
+  filter:blur(150px);
+
+  z-index:-10;
+}
+
+/* ======================================================
+ CONTAINER
+====================================================== */
+
+.container{
+
+  width:90%;
+
+  max-width:1450px;
+
+  margin:auto;
+
+  padding:35px;
+
+  transition: 1s;
+}
+
+/* ======================================================
+ HEADER
+====================================================== */
+
+.header{
+
+  text-align:center;
+
+  margin-bottom:45px;
+}
+
+.header h1{
+
+  font-size:3.8rem;
+
+  font-weight:800;
+
+  background:linear-gradient(
+      90deg,
+      #38bdf8,
+      #60a5fa,
+      #c084fc
+  );
+
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+
+  margin-top:12px;
+
+  color:#cbd5e1;
+
+  font-size:18px;
+
+  letter-spacing:1px;
+}
+
+/* ======================================================
+ THEME BUTTON
+====================================================== */
+
+.theme-btn{
+
+  position:absolute;
+
+  top:35px;
+
+  right:45px;
+
+  padding:12px 25px;
+
+  border:none;
+
+  border-radius:40px;
+
+  background:#38bdf8;
+
+  color:white;
+
+  cursor:pointer;
+
+  font-size:16px;
+
+  font-weight:600;
+
+  transition:.3s;
+}
+
+.theme-btn:hover{
+
+  transform:translateY(-2px);
+
+  box-shadow:0 10px 25px rgba(56,189,248,.45);
+}
+
+/* ======================================================
+ SEARCH
+====================================================== */
+
+.search-box{
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  gap:18px;
+
+  margin-bottom:45px;
+}
+
+.autocomplete{
+
+  position:relative;
+}
+
+.search-box input{
+
+  width:600px;
+
+  padding:18px 24px;
+
+  border:none;
+
+  outline:none;
+
+  border-radius:50px;
+
+  background:rgba(255,255,255,.10);
+
+  backdrop-filter:blur(20px);
+
+  color:white;
+
+  font-size:18px;
+
+  box-shadow:0 8px 25px rgba(0,0,0,.30);
+}
+
+.search-box input::placeholder{
+
+  color:#d1d5db;
+}
+
+.search-box input:focus{
+
+  box-shadow:0 0 20px #38bdf8;
+}
+
+.search-box button{
+
+  padding:18px 34px;
+
+  border:none;
+
+  border-radius:50px;
+
+  cursor:pointer;
+
+  font-size:18px;
+
+  font-weight:bold;
+
+  background:linear-gradient(135deg,#38bdf8,#2563eb);
+
+  color:white;
+
+  transition:.3s;
+}
+
+.search-box button:hover{
+
+  transform:translateY(-2px);
+
+  box-shadow:0 10px 25px rgba(56,189,248,.4);
+}
+
+/* ======================================================
+ AUTOCOMPLETE
+====================================================== */
+
+.suggestions{
+
+  position:absolute;
+
+  width:100%;
+
+  margin-top:10px;
+
+  border-radius:15px;
+
+  overflow:hidden;
+
+  background:#1e293b;
+
+  box-shadow:0 10px 25px rgba(0,0,0,.35);
+
+  z-index:100;
+}
+
+.suggestion-item{
+
+  padding:14px 18px;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.suggestion-item:hover{
+
+  background:#334155;
+}
+
+/* ======================================================
+ DASHBOARD
+====================================================== */
+
+.dashboard{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+
+  gap:22px;
+}
+
+.card{
+
+  background:rgba(255,255,255,.08);
+
+  backdrop-filter:blur(20px);
+
+  border-radius:20px;
+
+  border:1px solid rgba(255,255,255,.15);
+
+  padding:22px;
+
+  text-align:center;
+
+  transition:.35s;
+}
+
+.card:hover{
+
+  transform:translateY(-8px);
+
+  border-color:#38bdf8;
+
+  box-shadow:0 20px 40px rgba(56,189,248,.35);
+}
+
+.current-weather{
+
+  grid-column:span 2;
+}
+
+.city-title{
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  gap:12px;
+}
+
+.fav-btn{
+
+  border:none;
+
+  background:none;
+
+  cursor:pointer;
+
+  font-size:24px;
+}
+
+.card h2{
+
+  font-size:22px;
+
+  margin-bottom:12px;
+}
+
+.card h1{
+
+  font-size:3rem;
+
+  margin:10px 0;
+}
+
+.card p{
+
+  color:#d1d5db;
+}
+
+.error{
+
+  text-align:center;
+
+  color:#ff6b6b;
+
+  margin-bottom:20px;
+
+  font-size:22px;
+
+  font-weight:bold;
+}
+
+/* ======================================================
+   FORECAST
+====================================================== */
+
+.forecast-section{
+
+  margin-top:60px;
+}
+
+.forecast-section h2{
+
+  text-align:center;
+
+  margin-bottom:30px;
+
+  font-size:34px;
+}
+
+.forecast-grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(5,1fr);
+
+  gap:20px;
+}
+
+.forecast-card{
+
+  background:rgba(255,255,255,.08);
+
+  backdrop-filter:blur(20px);
+
+  border-radius:20px;
+
+  border:1px solid rgba(255,255,255,.15);
+
+  text-align:center;
+
+  padding:20px;
+
+  transition:.35s;
+}
+
+.forecast-card:hover{
+
+  transform:translateY(-8px);
+
+  border-color:#38bdf8;
+
+  box-shadow:0 20px 40px rgba(56,189,248,.35);
+}
+
+.forecast-card h3{
+
+  margin-bottom:15px;
+
+  font-size:20px;
+}
+
+.forecast-card img{
+
+  width:65px;
+
+  margin:10px 0;
+}
+
+.forecast-card h2{
+
+  margin:12px 0;
+
+  font-size:30px;
+}
+
+.forecast-card p{
+
+  color:#d1d5db;
+
+  text-transform:capitalize;
+}
+
+/* ======================================================
+ TEMPERATURE CHART
+====================================================== */
+
+.chart-container{
+
+  margin-top:50px;
+
+  padding:30px;
+
+  border-radius:20px;
+
+  background:rgba(255,255,255,.08);
+
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,.15);
+
+  box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.chart-container h2{
+
+  text-align:center;
+
+  margin-bottom:25px;
+
+  font-size:30px;
+}
+
+/* ======================================================
+ FAVORITES
+====================================================== */
+
+.favorites{
+
+  margin-top:40px;
+
+  padding:25px;
+
+  border-radius:20px;
+
+  background:rgba(255,255,255,.08);
+
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,.15);
+}
+
+.favorites h2{
+
+  text-align:center;
+
+  margin-bottom:20px;
+}
+
+.favorite-list{
+
+  display:flex;
+
+  justify-content:center;
+
+  flex-wrap:wrap;
+
+  gap:15px;
+}
+
+.favorite-city{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  padding:12px 18px;
+
+  border-radius:30px;
+
+  background:rgba(255,255,255,.12);
+
+  transition:.3s;
+}
+
+.favorite-city:hover{
+
+  transform:scale(1.05);
+
+  background:rgba(56,189,248,.2);
+}
+
+.favorite-city span{
+
+  cursor:pointer;
+}
+
+.favorite-city button{
+
+  background:none;
+
+  border:none;
+
+  cursor:pointer;
+
+  font-size:18px;
+}
+
+/* ======================================================
+ LIGHT MODE
+====================================================== */
+
+.light{
+
+  background:#eef5ff;
+
+  color:#1e293b;
+}
+
+.light .card,
+.light .forecast-card,
+.light .favorites,
+.light .chart-container{
+
+  background:white;
+
+  color:#1e293b;
+
+  border:1px solid #dbeafe;
+}
+
+.light .card p,
+.light .forecast-card p{
+
+  color:#475569;
+}
+
+.light input{
+
+  background:white;
+
+  color:#1e293b;
+}
+
+.light input::placeholder{
+
+  color:#64748b;
+}
+
+.light .suggestions{
+
+  background:white;
+
+  color:#1e293b;
+}
+
+.light .suggestion-item:hover{
+
+  background:#e2e8f0;
+}
+
+/* ======================================================
+ RESPONSIVE
+====================================================== */
+
+@media (max-width:1200px){
+
+  .forecast-grid{
+
+      grid-template-columns:repeat(3,1fr);
+  }
+
+}
+
+@media (max-width:900px){
+
+  .search-box{
+
+      flex-direction:column;
+  }
+
+  .search-box input{
+
+      width:100%;
+  }
+
+  .dashboard{
+
+      grid-template-columns:1fr;
+  }
+
+  .current-weather{
+
+      grid-column:span 1;
+  }
+
+  .forecast-grid{
+
+      grid-template-columns:repeat(2,1fr);
+  }
+
+  .theme-btn{
+
+      position:static;
+
+      margin:20px auto;
+
+      display:block;
+  }
+
+}
+
+@media (max-width:600px){
+
+  .container{
+
+      width:95%;
+
+      padding:20px;
+  }
+
+  .header h1{
+
+      font-size:2.3rem;
+  }
+
+  .search-box input{
+
+      font-size:16px;
+
+      padding:16px;
+  }
+
+  .search-box button{
+
+      width:100%;
+  }
+
+  .forecast-grid{
+
+      grid-template-columns:1fr;
+  }
+
+  .card h1{
+
+      font-size:2.3rem;
+  }
+
+  .chart-container{
+
+      padding:20px;
+  }
+
+}
+
+/* ================= WEATHER MAP ================= */
+
+.map-container{
+
+  margin-top:50px;
+
+  padding:30px;
+
+  background:rgba(255,255,255,.08);
+
+  backdrop-filter:blur(20px);
+
+  border-radius:20px;
+
+  border:1px solid rgba(255,255,255,.15);
+
+  box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.map-container h2{
+
+  text-align:center;
+
+  margin-bottom:20px;
+
+  font-size:30px;
+}
+
+.leaflet-container{
+
+  border-radius:20px;
+}
+
+/* ================= PDF BUTTON ================= */
+
+.pdf-btn{
+
+  padding:18px 35px;
+
+  border:none;
+
+  border-radius:40px;
+
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+
+  color:white;
+
+  font-size:18px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:.3s;
+
+  box-shadow:0 10px 25px rgba(34,197,94,.35);
+}
+
+.pdf-btn:hover{
+
+  transform:translateY(-3px);
+
+  box-shadow:0 15px 35px rgba(34,197,94,.45);
+}
+
+/* ================= WEATHER ANALYTICS ================= */
+
+.analytics{
+
+  margin-top:60px;
+}
+
+.analytics h2{
+
+  text-align:center;
+
+  margin-bottom:30px;
+
+  font-size:34px;
+}
+
+.analytics-grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+  gap:20px;
+}
+
+.analytics-card{
+
+  background:rgba(255,255,255,.08);
+
+  backdrop-filter:blur(20px);
+
+  border-radius:20px;
+
+  border:1px solid rgba(255,255,255,.15);
+
+  text-align:center;
+
+  padding:25px;
+
+  transition:.3s;
+}
+
+.analytics-card:hover{
+
+  transform:translateY(-8px);
+
+  border-color:#38bdf8;
+
+  box-shadow:0 20px 40px rgba(56,189,248,.35);
+}
+
+.analytics-card h3{
+
+  color:#cbd5e1;
+
+  margin-bottom:15px;
+}
+
+.analytics-card h1{
+
+  font-size:2rem;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  padding:18px 35px;
+
+  margin-bottom:40px;
+
+  border-radius:22px;
+
+  background:rgba(255,255,255,.08);
+
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,.15);
+
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.logo{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+}
+
+.logo h2{
+
+  font-size:30px;
+
+  font-weight:700;
+}
+
+.logo-icon{
+
+  font-size:36px;
+
+  color:#38bdf8;
+}
+
+.nav-links{
+
+  display:flex;
+
+  gap:35px;
+
+  font-size:17px;
+
+  color:#cbd5e1;
+}
+
+.nav-links span{
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.nav-links span:hover{
+
+  color:#38bdf8;
+}
+
+.theme-toggle{
+
+  width:50px;
+
+  height:50px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:#38bdf8;
+
+  color:white;
+
+  cursor:pointer;
+
+  font-size:20px;
+
+  transition:.3s;
+}
+
+.theme-toggle:hover{
+
+  transform:rotate(180deg);
+}
+
+/* Responsive Navbar */
+
+@media(max-width:900px){
+
+  .navbar{
+
+      flex-direction:column;
+
+      gap:20px;
+  }
+
+  .nav-links{
+
+      flex-wrap:wrap;
+
+      justify-content:center;
+
+      gap:20px;
+  }
+
+}
+
+/* ==================================================
+                  HERO SECTION
+================================================== */
+
+.hero{
+
+  text-align:center;
+
+  margin-bottom:60px;
+
+  animation:fadeHero 1.2s ease;
+}
+
+.hero-icon{
+
+  font-size:80px;
+
+  color:#38bdf8;
+
+  margin-bottom:20px;
+
+  animation:floatIcon 4s ease-in-out infinite;
+}
+
+.hero h1{
+
+  font-size:70px;
+
+  font-weight:800;
+
+  margin-bottom:15px;
+
+  background:linear-gradient(
+  90deg,
+  #38bdf8,
+  #60a5fa,
+  #a855f7);
+
+  -webkit-background-clip:text;
+
+  -webkit-text-fill-color:transparent;
+}
+
+.hero span{
+
+  color:#38bdf8;
+}
+
+.hero h3{
+
+  font-size:28px;
+
+  font-weight:600;
+
+  color:#dbeafe;
+
+  margin-bottom:18px;
+}
+
+.hero p{
+
+  width:700px;
+
+  max-width:90%;
+
+  margin:auto;
+
+  color:#cbd5e1;
+
+  line-height:1.8;
+
+  font-size:20px;
+}
+
+/* ==================================================
+                  HERO SECTION
+================================================== */
+
+.hero{
+
+  text-align:center;
+
+  margin-bottom:60px;
+
+  animation:fadeHero 1.2s ease;
+}
+
+.hero-icon{
+
+  font-size:80px;
+
+  color:#38bdf8;
+
+  margin-bottom:20px;
+
+  animation:floatIcon 4s ease-in-out infinite;
+}
+
+.hero h1{
+
+  font-size:70px;
+
+  font-weight:800;
+
+  margin-bottom:15px;
+
+  background:linear-gradient(
+  90deg,
+  #38bdf8,
+  #60a5fa,
+  #a855f7);
+
+  -webkit-background-clip:text;
+
+  -webkit-text-fill-color:transparent;
+}
+
+.hero span{
+
+  color:#38bdf8;
+}
+
+.hero h3{
+
+  font-size:28px;
+
+  font-weight:600;
+
+  color:#dbeafe;
+
+  margin-bottom:18px;
+}
+
+.hero p{
+
+  width:700px;
+
+  max-width:90%;
+
+  margin:auto;
+
+  color:#cbd5e1;
+
+  line-height:1.8;
+
+  font-size:20px;
+}
+
+/* ==================================================
+                  HERO ANIMATION
+================================================== */
+
+@keyframes floatIcon{
+
+  0%{
+  
+  transform:translateY(0px);
+  
+  }
+  
+  50%{
+  
+  transform:translateY(-12px);
+  
+  }
+  
+  100%{
+  
+  transform:translateY(0px);
+  
+  }
+  
+  }
+  
+  @keyframes fadeHero{
+  
+  from{
+  
+  opacity:0;
+  
+  transform:translateY(40px);
+  
+  }
+  
+  to{
+  
+  opacity:1;
+  
+  transform:translateY(0);
+  
+  }
+  
+  }
+
+  /* ===========================================
+   WEATHER THEMES
+=========================================== */
+
+.clear{
+
+  background:
+  linear-gradient(
+  135deg,
+  #1e3a8a,
+  #0ea5e9,
+  #38bdf8);
+  
+  transition:1s;
+  }
+  
+  .clouds{
+  
+  background:
+  linear-gradient(
+  135deg,
+  #475569,
+  #64748b,
+  #94a3b8);
+  
+  transition:1s;
+  }
+  
+  .rain{
+  
+  background:
+  linear-gradient(
+  135deg,
+  #1e293b,
+  #334155,
+  #475569);
+  
+  transition:1s;
+  }
+  
+  .drizzle{
+  
+  background:
+  linear-gradient(
+  135deg,
+  #334155,
+  #475569,
+  #64748b);
+  
+  transition:1s;
+  }
+  
+  .thunderstorm{
+  
+  background:
+  linear-gradient(
+  135deg,
+  #111827,
+  #1e293b,
+  #312e81);
+  
+  transition:1s;
+  }
+  
+  .snow{
+  
+  background:
+  linear-gradient(
+  135deg,
+  #dbeafe,
+  #bfdbfe,
+  #93c5fd);
+  
+  color:#111827;
+  
+  transition:1s;
+  }
+  
+  .mist,
+  .fog,
+  .haze{
+  
+  background:
+  linear-gradient(
+  135deg,
+  #64748b,
+  #94a3b8,
+  #cbd5e1);
+  
+  transition:1s;
+  }
+  
+  .default{
+  
+  background:
+  linear-gradient(
+  135deg,
+  #0f172a,
+  #1e293b,
+  #312e81);
+  }
+
+  /* =====================================
+   WEATHER EFFECTS
+===================================== */
+
+.cloud-animation{
+
+  position:fixed;
+  
+  top:40px;
+  
+  left:-300px;
+  
+  font-size:120px;
+  
+  opacity:.12;
+  
+  pointer-events:none;
+  
+  animation:cloudMove 35s linear infinite;
+  
+  z-index:-1;
+  }
+  
+  .rain-animation{
+  
+  position:fixed;
+  
+  inset:0;
+  
+  font-size:18px;
+  
+  line-height:18px;
+  
+  opacity:.08;
+  
+  pointer-events:none;
+  
+  animation:rainFall 6s linear infinite;
+  
+  overflow:hidden;
+  
+  z-index:-1;
+  }
+  
+  .snow-animation{
+  
+  position:fixed;
+  
+  inset:0;
+  
+  font-size:22px;
+  
+  opacity:.15;
+  
+  pointer-events:none;
+  
+  animation:snowFall 12s linear infinite;
+  
+  overflow:hidden;
+  
+  z-index:-1;
+  }
+  
+  @keyframes cloudMove{
+  
+  0%{
+  
+  transform:translateX(-300px);
+  
+  }
+  
+  100%{
+  
+  transform:translateX(1800px);
+  
+  }
+  
+  }
+  
+  @keyframes rainFall{
+  
+  0%{
+  
+  transform:translateY(-100%);
+  
+  }
+  
+  100%{
+  
+  transform:translateY(100%);
+  
+  }
+  
+  }
+  
+  @keyframes snowFall{
+  
+  0%{
+  
+  transform:translateY(-100%) rotate(0deg);
+  
+  }
+  
+  100%{
+  
+  transform:translateY(100%) rotate(360deg);
+  
+  }
+  
+  }
+
+  /* =====================================
+   PROFESSIONAL CARD ICONS
+===================================== */
+
+.card-title{
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  gap:12px;
+
+  font-size:22px;
+
+  font-weight:600;
+}
+
+.card-icon{
+
+  color:#38bdf8;
+
+  font-size:24px;
+}
+
+.card:hover .card-icon{
+
+  transform:rotate(10deg) scale(1.2);
+
+  transition:.3s;
+}
